@@ -1,0 +1,6 @@
+PRJ_PLATFORMS
+WINSCW GCCE ARMV5
+
+PRJ_MMPFILES
+gnumakefile icons_scalable_dc.mk
+NvgConv.mmp

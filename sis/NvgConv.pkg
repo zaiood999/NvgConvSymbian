@@ -1,0 +1,13 @@
+&EN
+#{"NVG Converter"},(0xA0B47E00),1,0,0
+
+%{"NvgConv"}
+:"NvgConv"
+
+[0x101F7961], 0, 0, 0, {"Series60ProductID"}
+
+"$(EPOCROOT)Epoc32\release\gcce\urel\NvgConv.exe" - "!:\sys\bin\NvgConv.exe"
+"$(EPOCROOT)Epoc32\data\z\resource\apps\NvgConv.rsc" - "!:\resource\apps\NvgConv.rsc"
+"$(EPOCROOT)Epoc32\data\z\resource\apps\NvgConv_aif.mif" - "!:\resource\apps\NvgConv_aif.mif"
+"$(EPOCROOT)Epoc32\data\z\resource\apps\NvgConv_loc.rsc" - "!:\resource\apps\NvgConv_loc.rsc"
+"$(EPOCROOT)Epoc32\data\z\private\10003a3f\import\apps\NvgConv_reg.rsc" - "!:\private\10003a3f\import\apps\NvgConv_reg.rsc"

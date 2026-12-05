@@ -1,0 +1,74 @@
+NAME NVGC
+
+#include <eikon.rh>
+#include <avkon.rh>
+#include <avkon.rsg>
+#include "NvgConv.hrh"
+
+RESOURCE RSS_SIGNATURE { }
+
+RESOURCE TBUF r_default_document_name { buf = ""; }
+
+RESOURCE EIK_APP_INFO
+    {
+    menubar = r_nvg_menubar;
+    cba = R_AVKON_SOFTKEYS_OPTIONS_BACK;
+    }
+
+RESOURCE MENU_BAR r_nvg_menubar
+    {
+    titles =
+        {
+        MENU_TITLE { menu_pane = r_nvg_menu; }
+        };
+    }
+
+RESOURCE MENU_PANE r_nvg_menu
+    {
+    items =
+        {
+        MENU_ITEM { command = ENvgCmdOpen;       txt = "Open / convert"; },
+        MENU_ITEM { command = ENvgCmdConvertAll; txt = "Convert all in folder"; },
+        MENU_ITEM { command = ENvgCmdOutputFolder; cascade = r_nvg_output_menu; txt = "Output folder"; },
+        MENU_ITEM { command = ENvgCmdShowAll;    txt = "Show / hide all files"; },
+        MENU_ITEM { command = ENvgCmdUp;         txt = "Up"; },
+        MENU_ITEM { command = EAknCmdExit;       txt = "Exit"; }
+        };
+    }
+
+RESOURCE MENU_PANE r_nvg_output_menu
+    {
+    items =
+        {
+        MENU_ITEM { command = ENvgCmdOutSource;  txt = "Same as source file"; },
+        MENU_ITEM { command = ENvgCmdOutHere;    txt = "Current folder"; },
+        MENU_ITEM { command = ENvgCmdOutDefault; txt = "Default (nvgdecoder)"; },
+        MENU_ITEM { command = ENvgCmdOutType;    txt = "Type path..."; }
+        };
+    }
+
+RESOURCE DIALOG r_nvg_path_query
+    {
+    flags = EGeneralQueryFlags;
+    buttons = R_AVKON_SOFTKEYS_OK_CANCEL;
+    items =
+        {
+        DLG_LINE
+            {
+            type = EAknCtQuery;
+            id = EGeneralQuery;
+            control = AVKON_DATA_QUERY
+                {
+                layout = EDataLayout;
+                label = "Output folder";
+                control = EDWIN
+                    {
+                    flags = EEikEdwinNoHorizScrolling | EEikEdwinResizable;
+                    width = 10;
+                    lines = 3;
+                    maxlength = 250;
+                    };
+                };
+            }
+        };
+    }

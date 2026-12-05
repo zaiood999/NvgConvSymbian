@@ -1,0 +1,45 @@
+// NVG/SVGB -> SVG converter, key (non-touch) build for S60 3rd Edition
+TARGET          NvgConv.exe
+TARGETTYPE      exe
+UID             0x100039CE 0xA0B47E00
+SECUREID        0xA0B47E00
+VENDORID        0
+CAPABILITY      None
+
+EPOCSTACKSIZE   0x10000
+EPOCHEAPSIZE    0x20000 0x800000
+
+SOURCEPATH      ..\src
+SOURCE          NvgConvApp.cpp
+SOURCE          NvgConvAppUi.cpp
+SOURCE          NvgConvContainer.cpp
+SOURCE          NvgConvert.cpp
+SOURCE          NvgSettings.cpp
+SOURCE          nvgcore.cpp
+SOURCE          nvgzip.cpp
+SOURCE          NvgArchive.cpp
+
+USERINCLUDE     ..\inc
+SYSTEMINCLUDE   \epoc32\include
+
+START RESOURCE  ..\data\NvgConv.rss
+HEADER
+TARGETPATH      \resource\apps
+END
+
+START RESOURCE  ..\data\NvgConv_loc.rss
+TARGETPATH      \resource\apps
+END
+
+START RESOURCE  ..\data\NvgConv_reg.rss
+#ifdef WINSCW
+TARGETPATH      \private\10003a3f\apps
+#else
+TARGETPATH      \private\10003a3f\import\apps
+#endif
+END
+
+LANG            SC
+
+LIBRARY         euser.lib apparc.lib cone.lib eikcore.lib eikcoctl.lib eikctl.lib eikdlg.lib
+LIBRARY         avkon.lib bafl.lib efsrv.lib estor.lib commonengine.lib

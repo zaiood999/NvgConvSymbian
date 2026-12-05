@@ -1,0 +1,19 @@
+#ifndef NVGCONV_HRH
+#define NVGCONV_HRH
+
+#define NVGCONV_UID3 0xA0B47E00
+
+enum TNvgConvCommands
+    {
+    ENvgCmdOpen = 0x6001,
+    ENvgCmdConvertAll,
+    ENvgCmdShowAll,
+    ENvgCmdUp,
+    ENvgCmdOutputFolder,      // cascade parent
+    ENvgCmdOutSource,
+    ENvgCmdOutHere,
+    ENvgCmdOutDefault,
+    ENvgCmdOutType
+    };
+
+#endif
