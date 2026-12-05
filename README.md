@@ -9,3 +9,6 @@ Click on your desired file to convert it and it would save to the output folder 
 If you want to convert a batch of files in one folder you'd select the "convert all in folder" option
 Show/hide all files: shows or hides extensions other than nvg/svgb/mif/zip 
 Up: goes back to the previous folder
+Credits:
+Wunder Wungiel for NVG-Decoder
+Claude for assisting with this project's creation
